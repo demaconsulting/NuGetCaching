@@ -8,7 +8,7 @@ DemaConsulting.VersionMark reads version metadata for each dotnet tool used in t
 writes a versions markdown document included in the release artifacts. It runs in the same CI
 pipeline that produces the TRX test results, so a successful pipeline run is evidence that
 VersionMark executed without error. The full requirement is recorded in the VersionMark OTS
-Software Requirements document (`docs/reqstream/ots/versionmark.yaml`).
+Software Requirements document (`docs/reqstream/ots/tools/versionmark.yaml`).
 
 ### Verification Approach
 

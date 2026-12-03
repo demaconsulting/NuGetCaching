@@ -12,4 +12,7 @@ package NuGetCaching_PackageSourceResolver {
             requirementFiles = ("docs/reqstream/nuget-caching/package-source-resolver.yaml");
         }
     }
+
+    // Resolves package sources and source repositories with the NuGet SDK
+    dependency PackageSourceResolver to OtsDependencies::NuGet;
 }

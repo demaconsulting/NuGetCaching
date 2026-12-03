@@ -12,4 +12,10 @@ package NuGetCaching_CredentialServiceRegistrar {
             requirementFiles = ("docs/reqstream/nuget-caching/credential-service-registrar.yaml");
         }
     }
+
+    // Registers NuGet credential providers, adapts the caller's ILogger to the NuGet logger, and uses
+    // Polyfill argument guards on netstandard2.0
+    dependency CredentialServiceRegistrar to OtsDependencies::NuGet;
+    dependency CredentialServiceRegistrar to OtsDependencies::LoggingAbstractions;
+    dependency CredentialServiceRegistrar to OtsDependencies::Polyfill;
 }

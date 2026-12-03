@@ -14,4 +14,9 @@ package NuGetCachingDesignViews {
     view NuGetCachingView {
         expose NuGetCachingSystem;
     }
+
+    view ToolchainView : InterconnectionView {
+        expose OtsTools::Toolchain;
+        filter not (@SysML::Documentation);
+    }
 }

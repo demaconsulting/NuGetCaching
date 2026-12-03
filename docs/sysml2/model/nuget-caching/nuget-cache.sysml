@@ -12,4 +12,10 @@ package NuGetCaching_NuGetCache {
             requirementFiles = ("docs/reqstream/nuget-caching/nuget-cache.yaml");
         }
     }
+
+    // Reads NuGet settings and verifies signatures with the NuGet SDK, accepts an ILogger through
+    // NuGetCacheOptions, and uses Polyfill argument guards on netstandard2.0
+    dependency NuGetCache to OtsDependencies::NuGet;
+    dependency NuGetCache to OtsDependencies::LoggingAbstractions;
+    dependency NuGetCache to OtsDependencies::Polyfill;
 }

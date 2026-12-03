@@ -50,7 +50,17 @@ against a known-good model fixture as part of its built-in self-test suite.
 
 **Requirement coverage**: `Caching-OTS-SysML2Tools-Render`.
 
+#### SysML2Tools_DesignDiagramsSvg
+
+**Scenario**: After the build-docs job renders the real model, FileAssert (`design` tag) checks
+`docs/design/generated/` for the SVG of every declared view.
+
+**Expected**: `SoftwareStructureView.svg`, `NuGetCachingView.svg`, and `ToolchainView.svg` each exist,
+are non-trivial, and contain one root `svg` element.
+
+**Requirement coverage**: `Caching-OTS-SysML2Tools-Render`.
+
 ### Requirements Coverage
 
 - **`Caching-OTS-SysML2Tools-Lint`**: SysML2Tools_LintSelfTest
-- **`Caching-OTS-SysML2Tools-Render`**: SysML2Tools_RenderSvgSelfTest
+- **`Caching-OTS-SysML2Tools-Render`**: SysML2Tools_RenderSvgSelfTest, SysML2Tools_DesignDiagramsSvg

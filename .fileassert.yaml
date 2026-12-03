@@ -1,7 +1,7 @@
 ---
 # FileAssert document validation tests for NuGetCaching.
 # Tests are tagged by document group to allow per-group execution during the build pipeline.
-# Tags: api-docs, build-notes, code-quality, code-review, design, verification, user-guide, requirements.
+# Tags: api-docs, sonarscanner, build-notes, code-quality, code-review, design, verification, user-guide, requirements.
 #
 # NOTE: build-notes through user-guide tests provide OTS evidence for Pandoc and WeasyPrint
 # and run before ReqStream. The requirements tests run after ReqStream and validate the
@@ -31,6 +31,17 @@ tests:
                 - contains: "DemaConsulting.NuGet.Caching"
             - pattern: "api/**/*.md"
               min: 4
+
+  # --- SONARSCANNER ANALYSIS ---
+
+  - name: SonarScanner_AnalysisSubmitted
+    description: SonarScanner submitted the analysis of the build to SonarCloud
+    tags: [sonarscanner]
+    files:
+      - pattern: ".sonarqube/**/report-task.txt"
+        count: 1
+        text:
+          - contains: "ceTaskId="
 
   # --- BUILD NOTES ---
 
@@ -196,6 +207,29 @@ tests:
             min: 3
           text:
             - contains: "Design"
+
+  - name: SysML2Tools_DesignDiagramsSvg
+    description: "Software Structure diagrams were rendered by SysML2Tools"
+    tags: [design]
+    files:
+      - pattern: "docs/design/generated/SoftwareStructureView.svg"
+        count: 1
+        min-size: 100
+        xml:
+          - query: "//*[local-name()='svg']"
+            count: 1
+      - pattern: "docs/design/generated/NuGetCachingView.svg"
+        count: 1
+        min-size: 100
+        xml:
+          - query: "//*[local-name()='svg']"
+            count: 1
+      - pattern: "docs/design/generated/ToolchainView.svg"
+        count: 1
+        min-size: 100
+        xml:
+          - query: "//*[local-name()='svg']"
+            count: 1
 
   # --- VERIFICATION DOCUMENT ---
 

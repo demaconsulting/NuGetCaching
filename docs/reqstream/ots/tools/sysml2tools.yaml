@@ -21,7 +21,11 @@ sections:
             title: SysML2Tools shall render the declared views to SVG diagrams.
             justification: |
               The rendered diagrams are embedded in the design documentation, so a failure to
-              render must fail the build rather than silently omit a diagram.
+              render must fail the build rather than silently omit a diagram. Self-validation proves
+              the render command works against known fixtures, and FileAssert asserts after the real
+              render step that each declared view's SVG exists in docs/design/generated and is
+              well-formed XML.
             tags: [ots]
             tests:
               - SysML2Tools_RenderSvgSelfTest
+              - SysML2Tools_DesignDiagramsSvg

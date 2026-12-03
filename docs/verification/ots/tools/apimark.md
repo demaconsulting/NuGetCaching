@@ -2,7 +2,7 @@
 
 This document provides the verification evidence for the `ApiMark` OTS software item.
 Requirements for this OTS item are defined in the ApiMark OTS Software Requirements document
-(`docs/reqstream/ots/apimark.yaml`).
+(`docs/reqstream/ots/tools/apimark.yaml`).
 
 ### Required Functionality
 
