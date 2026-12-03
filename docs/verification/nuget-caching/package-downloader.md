@@ -127,10 +127,10 @@ The signature tests live in `NuGetCacheSignatureTests` and exercise this unit th
 - **NuGetCache_RequireSignedPackages_InvalidlySignedPackageDownload_ThrowsInvalidOperationException** and
   **NuGetCache_RequireSignedPackages_InvalidlySignedPackageAlreadyInstalled_RejectedOnCacheHit**: a package
   with a corrupt signature entry is rejected on download (not installed) and on cache hit.
-- **NuGetCache_RequireSignedPackages_SignedPackageDownload_Succeeds**: a real, unmodified package from
-  nuget.org (Newtonsoft.Json 13.0.1, signed by its author and countersigned by the nuget.org repository;
-  downloaded from nuget.org once per test run, with no binary checked in) is accepted with no trusted
-  signers configured and fully installed.
+- **NuGetCache_RequireSignedPackages_SignedPackageDownload_Succeeds**: a real, unmodified package from nuget.org (a
+  Newtonsoft.Json release pinned in the test, signed by its author and countersigned by the nuget.org repository;
+  downloaded from nuget.org once per test run, with no binary checked in) is accepted with no trusted signers configured
+  and fully installed.
 - **NuGetCache_RequireSignedPackages_TrustedAuthorSignerMatches_Succeeds** and
   **NuGetCache_RequireSignedPackages_TrustedRepositorySignerMatches_Succeeds**: the same package is accepted
   when `nuget.config` lists its author certificate, or its repository certificate, as a trusted signer.
