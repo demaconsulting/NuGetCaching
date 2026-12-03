@@ -3,7 +3,7 @@
 #
 # These requirements represent repository-level and process outcomes (test
 # infrastructure, build integrity, static analysis, peer review, documentation
-# generation, and requirements traceability) that are not part of the
+# generation, requirements traceability, and linting) that are not part of the
 # NuGetCaching library's externally observable behavior, but are required for
 # the repository to be considered releasable. They exist so the OTS
 # (off-the-shelf) process tooling requirements have a root to trace to,
@@ -77,6 +77,7 @@ sections:
           - Caching-OTS-SarifMark
           - Caching-OTS-SarifMark-Enforcement
           - Caching-OTS-SonarMark
+          - Caching-OTS-SonarScanner-Analysis
         tests:
           - SarifMark_SarifReading
           - SarifMark_MarkdownReportGeneration
@@ -85,6 +86,7 @@ sections:
           - SonarMark_IssuesRetrieval
           - SonarMark_HotSpotsRetrieval
           - SonarMark_MarkdownReportGeneration
+          - SonarScanner_AnalysisSubmitted
 
       - id: Caching-Quality-PeerReview
         title: The repository shall generate and enforce peer-review plans and reports for all reviewable files.
@@ -126,6 +128,8 @@ sections:
           - Caching-OTS-WeasyPrint
           - Caching-OTS-FileAssert
           - Caching-OTS-ApiMark
+          - Caching-OTS-CanvasNet-PandocFilter
+          - Caching-OTS-CanvasNet-Render
         tests:
           - Pandoc_BuildNotesHtml
           - Pandoc_DesignHtml
@@ -133,6 +137,7 @@ sections:
           - FileAssert_VersionDisplay
           - FileAssert_File
           - ApiMark_NuGetPackageContainsDocs
+          - CanvasNetTool_PandocFilter
 
       - id: Caching-Quality-RequirementsTraceability
         title: The repository shall maintain and enforce requirements and architecture traceability.
@@ -162,3 +167,25 @@ sections:
           - ReqStream_Lint
           - SysML2Tools_LintSelfTest
           - SysML2Tools_RenderSvgSelfTest
+
+      - id: Caching-Quality-Linting
+        title: The repository shall lint its YAML, Markdown, and spelling on every CI run.
+        tags:
+          - quality
+        justification: |
+          Lint outcomes (well-formed YAML, consistent Markdown, and correct spelling) keep the
+          configuration and the compliance documents trustworthy for maintainers and reviewers,
+          not for library callers. This requirement roots the OTS requirements of the lint and
+          auto-fix tools so they are not orphaned.
+        children:
+          - Caching-OTS-YamlLint-Lint
+          - Caching-OTS-YamlLint-Fix
+          - Caching-OTS-LintMark-Lint
+          - Caching-OTS-LintMark-Fix
+          - Caching-OTS-TextLint-SpellCheck
+        tests:
+          - YamlLintTool_LintDetectsProblems
+          - YamlLintTool_FixRepairsProblems
+          - LintMark_ViolationsReported
+          - LintMark_FixRewritesToCanonicalForm
+          - TextLintTool_CheckMisspelling

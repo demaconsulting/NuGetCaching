@@ -35,20 +35,7 @@ package NuGetCaching {
         part credentialServiceRegistrar : CredentialServiceRegistrar;
 
         part nuGet : NuGet;
+        part loggingAbstractions : LoggingAbstractions;
         part polyfill : Polyfill;
-
-        part apiMark : ApiMark;
-        part buildMark : BuildMark;
-        part fileAssert : FileAssert;
-        part pandoc : Pandoc;
-        part reqStream : ReqStream;
-        part reviewMark : ReviewMark;
-        part sarifMark : SarifMark;
-        part sonarMark : SonarMark;
-        part sysml2Tools : SysML2Tools;
-        part versionMark : VersionMark;
-        part weasyPrint : WeasyPrint;
-        part wireMockNet : WireMockNet;
-        part xUnit : XUnit;
     }
 }

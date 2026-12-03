@@ -65,17 +65,16 @@ On .NET 5.0 and later, the BCL implementation is used directly.
 
 The system depends on the following OTS items in the shipped library:
 
-- **NuGet** (`NuGet.Protocol` and `NuGet.Configuration`): source communication, package
-  download and installation, settings, and package source mapping (a run-time dependency).
-- **Polyfill**: `Path.GetRelativePath` on `netstandard2.0` (a compile-time source generator whose
-  output is built into the library).
+- **NuGet** (`NuGet.Protocol`, `NuGet.Configuration`, and `NuGet.Credentials`): source
+  communication, package download and installation, settings, credentials, and package source
+  mapping (a run-time dependency).
+- **LoggingAbstractions** (`Microsoft.Extensions.Logging.Abstractions`): the `ILogger` accepted in
+  `NuGetCacheOptions` (a run-time dependency).
+- **Polyfill**: `Path.GetRelativePath` and argument guards on `netstandard2.0` (a compile-time
+  source generator whose output is built into the library).
 
-The system also relies on build, documentation, test, and compliance tooling OTS items:
-BuildMark, FileAssert, Pandoc, ReqStream, ReviewMark, SarifMark, SonarMark, SysML2Tools,
-VersionMark, WeasyPrint, WireMock.Net, and xUnit. These are modeled as OTS dependencies of the
-system, consistent with the SysML2 model, but they are development-time dependencies only and are
-never loaded by the shipped library. The integration design for every OTS item is described in the
-*OTS Integration Design* document.
+The build, documentation, test, and compliance tools are not dependencies of the system; they are
+parts of the `Toolchain` described in the *OTS Integration Design* document.
 
 The system uses no Shared Packages.
 

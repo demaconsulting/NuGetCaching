@@ -29,23 +29,15 @@ The following topics are out of scope:
 - Test infrastructure (xUnit framework, test helpers)
 - Build pipeline and CI/CD configuration
 
-The following OTS items are also covered:
+The following runtime OTS items are also covered:
 
-- **ApiMark** — API documentation generation tool
-- **BuildMark** — build-notes documentation tool
-- **FileAssert** — document assertion tool
-- **NuGet Client SDK** — NuGet.Protocol and NuGet.Configuration packages used at runtime
-- **Pandoc** — Markdown-to-HTML conversion tool
+- **NuGet Client SDK** — NuGet.Protocol, NuGet.Configuration, NuGet.Credentials, and the logging
+  abstractions used at run time
 - **Polyfill** — `Path.GetRelativePath` compatibility shim for netstandard2.0
-- **ReqStream** — requirements traceability tool
-- **ReviewMark** — file review enforcement tool
-- **SarifMark** — SARIF report conversion tool
-- **SonarMark** — SonarCloud quality report tool
-- **SysML2Tools** — architecture model validation and diagram rendering tool
-- **VersionMark** — tool-version documentation tool
-- **WeasyPrint** — HTML-to-PDF conversion tool
-- **WireMock.Net** — HTTP stub server (test-only; not shipped with the production library)
-- **xUnit** — unit-testing framework
+
+The following OTS tools are also covered: ApiMark, BuildMark, CanvasNet, FileAssert, LintMark,
+Pandoc, ReqStream, ReviewMark, SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint,
+VersionMark, WeasyPrint, WireMock.Net (test-only HTTP stub server), xUnit, and YamlLint.
 
 ## Companion Artifact Structure
 
@@ -57,9 +49,9 @@ In-house items have corresponding artifacts in parallel directory trees:
 - Source code: `src/{SystemName}/.../{Item}.cs` (PascalCase for C#)
 - Tests: `test/{SystemName}.Tests/.../{Item}Tests.cs` (PascalCase for C#)
 
-OTS items have parallel artifacts in:
+OTS items have parallel artifacts in (`{ots-name}` for runtime OTS items, `tools/{tool-name}` for OTS tools):
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml`
-- Verification: `docs/verification/ots/{ots-name}.md`
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml`, `docs/reqstream/ots/tools/{tool-name}.yaml`
+- Verification: `docs/verification/ots/{ots-name}.md`, `docs/verification/ots/tools/{tool-name}.md`
 
 Review-sets: defined in `.reviewmark.yaml`

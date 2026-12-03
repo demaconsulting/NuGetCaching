@@ -12,4 +12,7 @@ package NuGetCaching_PackageDownloader {
             requirementFiles = ("docs/reqstream/nuget-caching/package-downloader.yaml");
         }
     }
+
+    // Downloads, verifies, and installs packages with the NuGet SDK
+    dependency PackageDownloader to OtsDependencies::NuGet;
 }

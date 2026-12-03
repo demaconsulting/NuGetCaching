@@ -2,7 +2,7 @@
 
 This document provides the verification evidence for the WeasyPrint OTS software item. Requirements
 for this OTS item are defined in the WeasyPrint OTS Software Requirements document
-(`docs/reqstream/ots/weasyprint.yaml`).
+(`docs/reqstream/ots/tools/weasyprint.yaml`).
 
 ### Required Functionality
 

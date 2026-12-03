@@ -12,4 +12,7 @@ package NuGetCaching_PathHelpers {
             requirementFiles = ("docs/reqstream/nuget-caching/path-helpers.yaml");
         }
     }
+
+    // Uses the Polyfill Path.GetRelativePath and argument guards on netstandard2.0
+    dependency PathHelpers to OtsDependencies::Polyfill;
 }

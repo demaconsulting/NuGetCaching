@@ -17,23 +17,14 @@ Local items:
 - **NuGetCaching**: system and unit design for all local components, covering package
   caching and version discovery (listing available package versions).
 
-OTS items:
+Runtime OTS items (integration and usage design):
 
-- **ApiMark**: integration and usage design.
-- **BuildMark**: integration and usage design.
-- **FileAssert**: integration and usage design.
-- **NuGet**: integration and usage design.
-- **Pandoc**: integration and usage design.
-- **Polyfill**: integration and usage design.
-- **ReqStream**: integration and usage design.
-- **ReviewMark**: integration and usage design.
-- **SarifMark**: integration and usage design.
-- **SonarMark**: integration and usage design.
-- **SysML2Tools**: integration and usage design.
-- **VersionMark**: integration and usage design.
-- **WeasyPrint**: integration and usage design.
-- **WireMock.Net**: integration and usage design.
-- **xUnit**: integration and usage design.
+- **NuGet**: NuGet client SDK and logging abstractions.
+- **Polyfill**: compile-time compatibility shim.
+
+OTS tools (integration and usage design): ApiMark, BuildMark, CanvasNet, FileAssert, LintMark,
+Pandoc, ReqStream, ReviewMark, SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint,
+VersionMark, WeasyPrint, WireMock.Net, xUnit, and YamlLint.
 
 The following topics are out of scope:
 
@@ -77,11 +68,11 @@ In-house items have corresponding artifacts in parallel directory trees:
 - Source code: `src/{SystemName}/.../{Item}.cs` (PascalCase for C#)
 - Tests: `test/{SystemName}.Tests/.../{Item}Tests.cs` (PascalCase for C#)
 
-OTS items have parallel artifacts in:
+OTS items have parallel artifacts in (`{ots-name}` for runtime OTS items, `tools/{tool-name}` for OTS tools):
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml`
-- Design: `docs/design/ots.md`, `docs/design/ots/{ots-name}.md`
-- Verification: `docs/verification/ots/{ots-name}.md`
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml`, `docs/reqstream/ots/tools/{tool-name}.yaml`
+- Design: `docs/design/ots.md`, `docs/design/ots/{ots-name}.md`, `docs/design/ots/tools/{tool-name}.md`
+- Verification: `docs/verification/ots/{ots-name}.md`, `docs/verification/ots/tools/{tool-name}.md`
 
 Review-sets: defined in `.reviewmark.yaml`
 
