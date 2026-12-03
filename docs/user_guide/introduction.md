@@ -329,7 +329,7 @@ catch (NuGetAuthenticationException ex)
 
 ##### Migrating from 1.x
 
-Version 2.0 replaces the 1.x method families with one method per operation. The 1.5.0 overloads and the
+The 2.x API replaces the 1.x method families with one method per operation. The later 1.x overloads and the
 required-options overloads are removed: pass `options` as a named or positional argument before the
 cancellation token (for example `EnsureCachedAsync(id, version, options: options, cancellationToken: ct)`).
 A 401 or 403 now always throws `NuGetAuthenticationException`, which still derives from
