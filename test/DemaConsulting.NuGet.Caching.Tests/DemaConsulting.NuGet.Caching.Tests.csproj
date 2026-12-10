@@ -64,6 +64,8 @@
          It is only used by the in-process mock server in tests, but the vulnerable version still trips
          NuGetAudit (NU1902) as an error. -->
     <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" PrivateAssets="all" />
+    <!-- Pinned for CVE-2026-128145 (GHSA-jhxf-6qff-p2jg): coverlet.MTP and WireMock.Net bring in a vulnerable System.Text.Json 10.0.12. Remove once they depend on a patched version. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- Code Analysis Dependencies -->
