@@ -23,7 +23,7 @@ Runtime OTS items (integration and usage design):
 - **Polyfill**: compile-time compatibility shim.
 
 OTS tools (integration and usage design): ApiMark, BuildMark, CanvasNet, FileAssert, LintMark,
-Pandoc, ReqStream, ReviewMark, SarifMark, SonarMark, SonarScanner, SysML2Tools, TextLint,
+Pandoc, ReqStream, ReviewMark, SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools, TextLint,
 VersionMark, WeasyPrint, WireMock.Net, xUnit, and YamlLint.
 
 The following topics are out of scope:

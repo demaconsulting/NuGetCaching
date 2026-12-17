@@ -42,11 +42,14 @@
     <!-- Polyfill Configuration -->
     <PolyArgumentExceptions>true</PolyArgumentExceptions>
 
-    <!-- SBOM Configuration -->
-    <GenerateSBOM>true</GenerateSBOM>
-    <SBOMPackageName>$(PackageId)</SBOMPackageName>
-    <SBOMPackageVersion>$(Version)</SBOMPackageVersion>
-    <SBOMPackageSupplier>Organization: $(Company)</SBOMPackageSupplier>
+    <!-- SBOM Configuration: SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package on 'dotnet pack';
+         the package identity comes from the nuspec and the supplier defaults to the authors.
+         Pack evaluates the NTIA 2021 profile, the same gate that CI applies with 'sbommark check'; CI reports the
+         BSI TR-03183-2 status separately, for information only.
+         SbomMarkDecorationFile names the file that credits the author of the source-only Polyfill package,
+         whose nuspec names only the package as its author. -->
+    <SbomMarkConformance>ntia-2021</SbomMarkConformance>
+    <SbomMarkDecorationFile>sbom-decoration.yaml</SbomMarkDecorationFile>
 
     <!-- Run API documentation generation only for this framework in multi-targeted builds -->
     <ApiDocsTargetFramework>netstandard2.0</ApiDocsTargetFramework>
@@ -95,11 +98,69 @@
 
   <!-- Build Tool Dependencies -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.4" PrivateAssets="all" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
   </ItemGroup>
+
+  <!-- Reviewed license conclusions of the shipped third-party packages (Polyfill is source-only and compiled in).
+       Not concluded: System.Text.Encodings.Web, whose assembly embeds Unicode data (owner decision pending). -->
+  <ItemGroup Label="Reviewed license conclusions (agent-reviewed libraries 2026-12-16 and license register 2026-12-13)">
+    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
+    <SbomMarkConclude Include="NuGet.Common" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+                      License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="NuGet.Configuration" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+                      License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="NuGet.Credentials" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+                      License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="NuGet.Frameworks" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+                      License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="NuGet.Packaging" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+                      License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="NuGet.Protocol" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+                      License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="NuGet.Versioning" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+                      License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Newtonsoft.Json" Version="[13.0.0, 14.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression and in-package LICENSE.md (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Microsoft.Bcl.AsyncInterfaces" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Microsoft.Bcl.Cryptography" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="Microsoft.Extensions.Logging.Abstractions" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Diagnostics.DiagnosticSource" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Formats.Asn1" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Security.Cryptography.Pkcs" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Collections.Immutable" Version="[8.0.0, 9.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression and in-package LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Security.Cryptography.ProtectedData" Version="[8.0.0, 9.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression and in-package LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Text.Json" Version="[8.0.0, 9.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression and in-package LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Buffers" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Memory" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Numerics.Vectors" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Threading.Tasks.Extensions" Version="[4.0.0, 5.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
+    <SbomMarkConclude Include="System.Runtime.CompilerServices.Unsafe" Version="[6.0.0, 7.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
+  </ItemGroup>
+
+  <!-- A stale review (SBM3046 or SBM3049) stays a visible warning, so that a dependency bump is not a failed build -->
+  <PropertyGroup>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
+  </PropertyGroup>
 
   <!-- Code Analysis Dependencies -->
   <ItemGroup>

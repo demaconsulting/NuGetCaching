@@ -51,6 +51,8 @@ words:
   - Dema
   - DEMA
   - demaconsulting
+  - cyclonedx
+  - Cropp
   - edmx
   - Edmx
   - EDMX
@@ -64,10 +66,13 @@ words:
   - Newtonsoft
   - newtonsoft
   - noout
+  - nullglob
   - pipefail
   - sarif
   - Sarif
   - SARIF
+  - sbommark
+  - sboms
   - Setext
   - shopt
   - snupkg
