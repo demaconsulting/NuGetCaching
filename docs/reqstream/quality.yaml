@@ -114,6 +114,20 @@ sections:
           - ReviewMark_Elaborate
           - ReviewMark_Lint
 
+      - id: Caching-Quality-SupplyChainTransparency
+        title: >-
+          The library package shall embed accurate, verifiable CycloneDX and SPDX SBOMs meeting NTIA minimum
+          elements.
+        tags:
+          - quality
+        justification: |
+          Consumers of the library package depend on its software bill of materials to inventory
+          the components it ships and to match them against vulnerability data. The SBOMs are
+          generated during packing and verified and checked in CI, not exercised by library
+          callers. This requirement roots the SBOM OTS requirement so it is not orphaned.
+        children:
+          - Caching-OTS-SbomMark
+
       - id: Caching-Quality-DocumentationGeneration
         title: The repository shall generate design and build documentation in distributable HTML and PDF formats.
         tags:

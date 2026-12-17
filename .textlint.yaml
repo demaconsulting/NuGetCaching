@@ -51,6 +51,8 @@ words:
   - Dema
   - DEMA
   - demaconsulting
+  - cyclonedx
+  - Cropp
   - edmx
   - Edmx
   - EDMX
@@ -68,6 +70,8 @@ words:
   - sarif
   - Sarif
   - SARIF
+  - sbommark
+  - sboms
   - Setext
   - shopt
   - snupkg
