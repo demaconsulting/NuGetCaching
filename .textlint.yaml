@@ -81,6 +81,7 @@ words:
   - sonarscanner
   - thirdparty
   - unidirectionality
+  - newpage
   - venv
   - Visio
   - yamlfix
