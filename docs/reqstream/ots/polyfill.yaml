@@ -41,7 +41,7 @@ sections:
               targets where the API is absent.
             justification: |
               ArgumentNullException.ThrowIfNull is enabled via
-              <PolyArgumentExceptions>true</PolyArgumentExceptions> in the project file.
+              `<PolyArgumentExceptions>true</PolyArgumentExceptions>` in the project file.
               PathHelpers.SafePathCombine calls it to validate both parameters before any path
               logic runs. The two null-argument tests exercise this polyfill on net481 test
               builds; on net5.0 and later the BCL provides the API and Polyfill is a no-op.
