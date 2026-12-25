@@ -36,8 +36,8 @@ The following runtime OTS items are also covered:
 - **Polyfill** — `Path.GetRelativePath` compatibility shim for netstandard2.0
 
 The following OTS tools are also covered: ApiMark, BuildMark, CanvasNet, FileAssert, LintMark,
-Pandoc, ReqStream, ReviewMark, SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools, TextLint,
-VersionMark, WeasyPrint, WireMock.Net (test-only HTTP stub server), xUnit, and YamlLint.
+PrintMark, ReqStream, ReviewMark, SarifMark, SbomMark, SonarMark, SonarScanner, SysML2Tools, TextLint,
+VersionMark, WireMock.Net (test-only HTTP stub server), xUnit, and YamlLint.
 
 ## Companion Artifact Structure
 

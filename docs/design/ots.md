@@ -23,10 +23,10 @@ OTS tools build, test, document, and check the library but never ship. They are 
 
 - ApiMark (*apimark.md*) — API documentation generator packed into the NuGet package
 - BuildMark (*buildmark.md*) — build-notes documentation tool
-- CanvasNet (*canvasnet.md*) — diagram and image rendering tool
+- CanvasNet (*canvasnet.md*) — README banner drawing and comparison tool
 - FileAssert (*fileassert.md*) — document assertion tool
 - LintMark (*lintmark.md*) — Markdown lint and auto-fix tool
-- Pandoc (*pandoc.md*) — Markdown-to-HTML conversion tool
+- PrintMark (*printmark.md*) — Markdown-to-PDF document compiler
 - ReqStream (*reqstream.md*) — requirements traceability tool
 - ReviewMark (*reviewmark.md*) — file review enforcement tool
 - SarifMark (*sarifmark.md*) — SARIF report conversion tool
@@ -36,7 +36,6 @@ OTS tools build, test, document, and check the library but never ship. They are 
 - SysML2Tools (*sysml2tools.md*) — architecture model validation and diagram rendering tool
 - TextLint (*textlint.md*) — spell-checking tool
 - VersionMark (*versionmark.md*) — tool-version documentation tool
-- WeasyPrint (*weasyprint.md*) — HTML-to-PDF conversion tool
 - WireMock.Net (*wiremock.md*) — HTTP mock server used by the tests to simulate NuGet feeds
 - xUnit (*xunit.md*) — unit-testing framework
 - YamlLint (*yamllint.md*) — YAML lint and auto-fix tool

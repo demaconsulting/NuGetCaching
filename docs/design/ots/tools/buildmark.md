@@ -11,5 +11,5 @@ BuildMark generates build notes from repository history, including changes and k
 
 ### Integration Pattern
 
-Run as a local .NET tool in the CI documentation job. Its markdown output is converted to HTML
-and PDF by Pandoc and WeasyPrint. It is a development-time tool only.
+Run as a local .NET tool in the CI documentation job. Its markdown output is compiled to PDF by
+PrintMark. It is a development-time tool only.

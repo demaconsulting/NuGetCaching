@@ -129,29 +129,26 @@ sections:
           - Caching-OTS-SbomMark
 
       - id: Caching-Quality-DocumentationGeneration
-        title: The repository shall generate design and build documentation in distributable HTML and PDF formats.
+        title: The repository shall generate design and build documentation in distributable PDF format.
         tags:
           - quality
         justification: |
-          Documentation generation outcomes (Pandoc HTML rendering, WeasyPrint PDF rendering,
-          FileAssert package validation, and ApiMark API documentation) are consumed by maintainers
-          and NuGet package consumers browsing documentation, not by library callers at runtime.
-          This requirement roots those OTS requirements so they are not orphaned.
+          Documentation generation outcomes (PrintMark PDF compilation, the CanvasNet tool's rendering
+          of the README banner, FileAssert package validation, and ApiMark API documentation) are
+          consumed by maintainers and NuGet package consumers browsing documentation, not by library
+          callers at runtime. This requirement roots those OTS requirements so they are not orphaned.
         children:
-          - Caching-OTS-Pandoc
-          - Caching-OTS-WeasyPrint
+          - Caching-OTS-PrintMark
           - Caching-OTS-FileAssert
           - Caching-OTS-ApiMark
-          - Caching-OTS-CanvasNet-PandocFilter
-          - Caching-OTS-CanvasNet-Render
+          - Caching-OTS-CanvasNetTool-Render
         tests:
-          - Pandoc_BuildNotesHtml
-          - Pandoc_DesignHtml
-          - WeasyPrint_BuildNotesPdf
+          - PrintMark_BuildNotesPdf
+          - PrintMark_DesignPdf
           - FileAssert_VersionDisplay
           - FileAssert_File
           - ApiMark_NuGetPackageContainsDocs
-          - CanvasNetTool_PandocFilter
+          - CanvasNetTool_RenderPng
 
       - id: Caching-Quality-RequirementsTraceability
         title: The repository shall maintain and enforce requirements and architecture traceability.
