@@ -107,58 +107,58 @@
   <!-- Reviewed license conclusions of the shipped third-party packages (Polyfill is source-only and compiled in).
        System.Text.Encodings.Web, whose assembly embeds Unicode data, is concluded below (decided 2026-12-17). -->
   <ItemGroup Label="Reviewed license conclusions (agent-reviewed libraries 2026-12-16 and license register 2026-12-13)">
-    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Polyfill" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
-    <SbomMarkConclude Include="NuGet.Common" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+    <SbomMarkConclude Include="NuGet.Common" Declared="Apache-2.0"
                       License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="NuGet.Configuration" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+    <SbomMarkConclude Include="NuGet.Configuration" Declared="Apache-2.0"
                       License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="NuGet.Credentials" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+    <SbomMarkConclude Include="NuGet.Credentials" Declared="Apache-2.0"
                       License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="NuGet.Frameworks" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+    <SbomMarkConclude Include="NuGet.Frameworks" Declared="Apache-2.0"
                       License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="NuGet.Packaging" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+    <SbomMarkConclude Include="NuGet.Packaging" Declared="Apache-2.0"
                       License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="NuGet.Protocol" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+    <SbomMarkConclude Include="NuGet.Protocol" Declared="Apache-2.0"
                       License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="NuGet.Versioning" Version="[7.0.0, 8.0.0)" Declared="Apache-2.0"
+    <SbomMarkConclude Include="NuGet.Versioning" Declared="Apache-2.0"
                       License="Apache-2.0" Reason="nuspec Apache-2.0 expression; upstream LICENSE.txt (Apache-2.0 notice) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="Newtonsoft.Json" Version="[13.0.0, 14.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Newtonsoft.Json" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression and in-package LICENSE.md (MIT text) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="Microsoft.Bcl.AsyncInterfaces" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Microsoft.Bcl.AsyncInterfaces" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="Microsoft.Bcl.Cryptography" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Microsoft.Bcl.Cryptography" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Microsoft.Extensions.DependencyInjection.Abstractions" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="Microsoft.Extensions.Logging.Abstractions" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Microsoft.Extensions.Logging.Abstractions" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Diagnostics.DiagnosticSource" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Diagnostics.DiagnosticSource" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Formats.Asn1" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Formats.Asn1" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Security.Cryptography.Pkcs" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Security.Cryptography.Pkcs" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Collections.Immutable" Version="[8.0.0, 9.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Collections.Immutable" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression and in-package LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Security.Cryptography.ProtectedData" Version="[8.0.0, 9.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Security.Cryptography.ProtectedData" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression and in-package LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Text.Json" Version="[8.0.0, 9.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Text.Json" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression and in-package LICENSE.TXT (MIT); notices are repo-wide, N/A reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Buffers" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Buffers" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Memory" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Memory" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Numerics.Vectors" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Numerics.Vectors" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Threading.Tasks.Extensions" Version="[4.0.0, 5.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Threading.Tasks.Extensions" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
-    <SbomMarkConclude Include="System.Runtime.CompilerServices.Unsafe" Version="[6.0.0, 7.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Runtime.CompilerServices.Unsafe" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream LICENSE at the nuspec commit (MIT text) reviewed 2026-12-16" />
   </ItemGroup>
 
   <ItemGroup Label="Reviewed license conclusions (decided 2026-12-17)">
-    <SbomMarkConclude Include="System.Text.Encodings.Web" Version="[8.0.0, 9.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Text.Encodings.Web" Declared="MIT"
                       License="MIT AND Unicode-DFS-2016" Reason="nuspec MIT; Unicode-DFS-2016 data bitmap in dll; decided 2026-12-17 under owner AND policy" />
   </ItemGroup>
 
